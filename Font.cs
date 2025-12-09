@@ -55,6 +55,11 @@ namespace Evebury.Typography.OpenType
         /// </summary>
         public string XRef { get; set; }
 
+        /// <summary>
+        /// Glyph Index Information (lowerbound and upperbound)
+        /// </summary>
+        public GlyphIndex GlyphIndex { get; private set; }
+
 
         /// <summary>
         /// Gets the metrics for a glyph for the given point size
@@ -237,6 +242,16 @@ namespace Evebury.Typography.OpenType
             }
         }
 
+        /// <summary>
+        /// Checks if Glyph is defined in font for given character code
+        /// </summary>
+        /// <param name="char"></param>
+        /// <returns>true if defined in font</returns>
+        public bool GlyphExists(int @char) 
+        {
+            return Cmap.ContainsKey(@char);
+        }
+
         #region load
         /// <summary>
         /// Loads a font from bytes
@@ -370,11 +385,17 @@ namespace Evebury.Typography.OpenType
                         tables.Remove(table);
                         fontTables.Add(Tag.Glyf, glyfTable);
 
+                        int lowerBound = int.MaxValue;
+                        int upperBound = int.MinValue;
+
                         Dictionary<int, int> cmap = cmapTable.GetCmap();
                         foreach (int @char in cmap.Keys)
                         {
+                            if(@char <  lowerBound) lowerBound = @char;
+                            if(@char > upperBound) upperBound = @char;
                             Cmap.Add(@char, glyfTable.Glyphs[cmap[@char]]);
                         }
+                        GlyphIndex = new(lowerBound, upperBound);
                         break;
                     }
             }

@@ -45,7 +45,7 @@ var glyphMetrics = font.GetGlyphMetrics('A', 12.0f);
 
 | Library Version | .NET Target | OpenType Spec | TrueType Support | CFF Support | Status |
 |-----------------|-------------|---------------|------------------|-------------|---------|
-| 1.0.x           | .NET 9.0    | 1.9           | ✅ Full          | ⚠️ Limited  | Current |
+| 1.0.x           | .NET 10.0    | 1.9           | ✅ Full          | ⚠️ Limited  | Current |
 
 ### Supported OpenType Tables
 
