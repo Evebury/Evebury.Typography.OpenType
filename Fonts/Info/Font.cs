@@ -9,14 +9,35 @@ namespace Evebury.Typography.OpenType.Fonts.Info
     public class Font : OpenType.Font
     {
         /// <summary>
-        /// NameTable
+        /// Name Table
         /// </summary>
         public NameTable NameTable { get; private set; }
 
         /// <summary>
-        /// HeadTable
+        /// Head Table
         /// </summary>
         public HeadTable HeadTable { get; private set; }
+
+        /// <summary>
+        /// Maximum Profile Table
+        /// </summary>
+        public MaxpTable MaxpTable { get; private set; }
+
+        /// <summary>
+        /// Horizontal Header Table
+        /// </summary>
+        public HheaTable HheaTable { get; private set; }
+
+
+        /// <summary>
+        /// OS/2 and Windows Metrics Table
+        /// </summary>
+        public OS2Table OS2Table { get; private set; }
+
+        /// <summary>
+        /// PostScript Table
+        /// </summary>
+        public PostTable PostTable { get; private set; }
 
 
 
@@ -32,6 +53,10 @@ namespace Evebury.Typography.OpenType.Fonts.Info
             NameTable.ReadData();
 
             HeadTable = defaultTables[Tag.Head] as HeadTable;
+            MaxpTable = defaultTables[Tag.Maxp] as MaxpTable;
+            HheaTable = defaultTables[Tag.Hhea] as HheaTable;
+            OS2Table = defaultTables[Tag.OS2] as OS2Table;
+            PostTable = defaultTables[Tag.Post] as PostTable;
         }
     }
 }
